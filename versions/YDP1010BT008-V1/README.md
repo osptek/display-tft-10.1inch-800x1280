@@ -12,6 +12,8 @@
   <img alt="Touch: JD9366TC" src="https://img.shields.io/badge/Touch-JD9366TC-F39C12?style=flat-square" />
 </p>
 
+<p align="center"><img alt="OSPTEK 10.1 寸 800×1280 TFT 模组宣传图" src="./images/%E6%9C%AA%E6%A0%87%E9%A2%98-1.png" width="640" /></p>
+
 ## 目录
 
 - [规格参数](#规格参数)
@@ -44,6 +46,7 @@
 | 规格文档 | [`JD9366TC_DS_V0.01_20220426.pdf`](./datasheets/JD9366TC_DS_V0.01_20220426.pdf) |
 | 规格文档 | [`YDP1010BT008-V1.pdf`](./datasheets/YDP1010BT008-V1.pdf) |
 | CAD 图纸 | [`YDP101BT008-V1.dwg`](./cad/YDP101BT008-V1.dwg) |
+| 转接板资料 | [`未标题-1.png`](./adapter/%E6%9C%AA%E6%A0%87%E9%A2%98-1.png) |
 
 ## 仓库结构
 
@@ -56,7 +59,8 @@ display-tft-10.1inch-800x1280/ # 仓库根（导航见 ../../README.md，示例�
         ├── osptek.yml
         ├── images/
         ├── datasheets/       # 产品规格书 + 驱动/触摸 IC 数据手册
-        └── cad/              # 外形/盖板 CAD
+        ├── cad/              # 外形/盖板 CAD
+        └── adapter/          # 转接板资料 + 转接板图片
 ```
 
 ## 购买链接

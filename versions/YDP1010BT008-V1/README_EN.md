@@ -12,6 +12,8 @@
   <img alt="Touch: JD9366TC" src="https://img.shields.io/badge/Touch-JD9366TC-F39C12?style=flat-square" />
 </p>
 
+<p align="center"><img alt="OSPTEK 10.1&quot; 800×1280 TFT module product image" src="./images/%E6%9C%AA%E6%A0%87%E9%A2%98-1.png" width="640" /></p>
+
 ## Contents
 
 - [Specifications](#specifications)
@@ -44,6 +46,7 @@
 | Datasheet | [`JD9366TC_DS_V0.01_20220426.pdf`](./datasheets/JD9366TC_DS_V0.01_20220426.pdf) |
 | Datasheet | [`YDP1010BT008-V1.pdf`](./datasheets/YDP1010BT008-V1.pdf) |
 | CAD file | [`YDP101BT008-V1.dwg`](./cad/YDP101BT008-V1.dwg) |
+| Adapter materials | [`未标题-1.png`](./adapter/%E6%9C%AA%E6%A0%87%E9%A2%98-1.png) |
 
 ## Repository layout
 
@@ -56,7 +59,8 @@ display-tft-10.1inch-800x1280/ # repo root (nav: ../../README_EN.md; sample proj
         ├── osptek.yml
         ├── images/
         ├── datasheets/       # product datasheet + driver/touch IC datasheets
-        └── cad/              # outline/cover CAD
+        ├── cad/              # outline/cover CAD
+        └── adapter/          # adapter board materials + photos
 ```
 
 ## Buy
