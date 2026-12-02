@@ -2,14 +2,14 @@
 
 <h1 align="center">OSPTEK 10.1″ TFT 显示屏 800×1280（YDP1010BT006-V1）</h1>
 
-<p align="center"><b>TFT 模组 · MIPI · JD9366</b></p>
+<p align="center"><b>TFT 模组 · MIPI · JD9366TC</b></p>
 
 <p align="center"><a href="./README_EN.md">English</a> | 简体中文 · <a href="../../README.md">规格族索引</a></p>
 
 <p align="center">
   <img alt="Interface: MIPI" src="https://img.shields.io/badge/Interface-MIPI-27AE60?style=flat-square" />
-  <img alt="Driver: JD9366" src="https://img.shields.io/badge/Driver-JD9366-E7352C?style=flat-square" />
-  <img alt="Touch: JD9366" src="https://img.shields.io/badge/Touch-JD9366-F39C12?style=flat-square" />
+  <img alt="Driver: JD9366TC" src="https://img.shields.io/badge/Driver-JD9366TC-E7352C?style=flat-square" />
+  <img alt="Touch: JD9366TC" src="https://img.shields.io/badge/Touch-JD9366TC-F39C12?style=flat-square" />
 </p>
 
 <p align="center"><img alt="OSPTEK 10.1 寸 800×1280 TFT 模组宣传图" src="./images/product.png" width="640" /></p>
@@ -34,8 +34,8 @@
 | 外形尺寸 | 148.00 x 235.00 x 3.64 mm |
 | 有效显示区域 | 135.36 x 216.58 mm |
 | 接口 | MIPI |
-| 驱动 IC | JD9366 |
-| 触摸驱动 | JD9366 |
+| 驱动 IC | JD9366TC |
+| 触摸驱动 | JD9366TC |
 
 > 完整外形尺寸、FPC 定义、供电与时序以产品规格书 / 驱动手册为准。
 

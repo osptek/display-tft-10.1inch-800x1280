@@ -63,7 +63,7 @@
       <br>
       <b>YDP1010BT006-V1</b>
       <br>
-      <sub>JD9366 · MIPI · 触摸 JD9366 · <a href="./versions/YDP1010BT006-V1/">完整资料 →</a></sub>
+      <sub>JD9366TC · MIPI · 触摸 JD9366TC · <a href="./versions/YDP1010BT006-V1/">完整资料 →</a></sub>
     </td>
     <td align="center" width="50%">
       <a href="./versions/YDP1010BT008-V1/"><img alt="YDP1010BT008-V1" src="./versions/YDP1010BT008-V1/images/%E6%9C%AA%E6%A0%87%E9%A2%98-1.png" width="400" /></a>
@@ -81,7 +81,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | YDP1010B005-V1 | JD9366TC | JD9366TC | MIPI | [完整资料](./versions/YDP1010B005-V1/) |
 | YDP1010BT003-V1 | JD9366TC | JD9366TC | MIPI | [完整资料](./versions/YDP1010BT003-V1/) |
-| YDP1010BT006-V1 | JD9366 | JD9366 | MIPI | [完整资料](./versions/YDP1010BT006-V1/) |
+| YDP1010BT006-V1 | JD9366TC | JD9366TC | MIPI | [完整资料](./versions/YDP1010BT006-V1/) |
 | YDP1010BT008-V1 | JD9366TC | JD9366TC | MIPI | [完整资料](./versions/YDP1010BT008-V1/) |
 
 </sub>
