@@ -20,6 +20,12 @@
 #include "jd9366_init_cmds.h"
 #include "esp_lcd_touch_jd9366.h"
 
+/* EFC 相关 */
+#include "lv_efc.h"
+#include "esp_lv_fs.h"
+#include "esp_mmap_assets.h"
+#include "mmap_generate_efc.h"
+
 /* LCD size */
 #define EXAMPLE_LCD_H_RES   (800)
 #define EXAMPLE_LCD_V_RES   (1280)
@@ -72,6 +78,116 @@ static lv_indev_t *lvgl_touch_indev = NULL;
 
 /* 屏幕显示状态 */
 static volatile bool s_screen_on = true;
+
+/* EFC player context */
+static mmap_assets_handle_t s_assets;
+static esp_lv_fs_handle_t s_fs_handle;
+static lv_obj_t *s_efc_anim;
+static lv_timer_t *s_finish_check_timer = NULL;
+
+// 挂载 EFC 资产分区并注册 LVGL 文件系统
+static esp_err_t mount_efc_assets(void)
+{
+    mmap_assets_config_t cfg = {
+        .partition_label = "efc",
+        .max_files = MMAP_EFC_FILES,
+        .checksum = MMAP_EFC_CHECKSUM,
+        .flags = { .mmap_enable = 1 },
+    };
+
+    ESP_RETURN_ON_ERROR(mmap_assets_new(&cfg, &s_assets), TAG, "mmap init failed");
+
+    size_t file_count = mmap_assets_get_stored_files(s_assets);
+    if (file_count == 0) {
+        mmap_assets_del(s_assets);
+        return ESP_ERR_NOT_FOUND;
+    }
+
+    fs_cfg_t fs_cfg = {
+        .fs_letter = 'E',
+        .fs_nums = file_count,
+        .fs_assets = s_assets,
+    };
+
+    ESP_RETURN_ON_ERROR(esp_lv_fs_desc_init(&fs_cfg, &s_fs_handle), TAG, "fs mount failed");
+    ESP_LOGI(TAG, "EFC assets mounted on drive E:");
+
+    return ESP_OK;
+}
+
+// EFC 播放完成检查回调
+static void efc_finish_check_cb(lv_timer_t *timer)
+{
+    if (!timer) {
+        return;
+    }
+
+    lv_obj_t *efc_anim = (lv_obj_t *)lv_timer_get_user_data(timer);
+    if (!efc_anim || !lv_efc_is_loaded(efc_anim)) {
+        return;
+    }
+
+    int32_t current = lv_efc_get_current_frame(efc_anim);
+    int32_t total = lv_efc_get_total_frames(efc_anim);
+    bool loop_enabled = lv_efc_get_loop_enabled(efc_anim);
+
+    // 不循环且已到最后一帧 → 切换到 widgets demo
+    if (!loop_enabled && (current >= total - 1 || current < 0)) {
+        ESP_LOGI(TAG, "EFC播放完成，启动 lv_demo_widgets");
+
+        lv_timer_delete(timer);
+        s_finish_check_timer = NULL;
+
+        if (s_efc_anim) {
+            lv_obj_delete(s_efc_anim);
+            s_efc_anim = NULL;
+        }
+
+        lv_demo_widgets();
+    }
+}
+
+/**
+ * @brief 初始化并启动 EFC 开机动画
+ */
+static void start_efc_player(lv_display_t *disp)
+{
+    lvgl_port_lock(0);
+
+    lv_obj_t *screen = lv_disp_get_scr_act(disp);
+
+    s_efc_anim = lv_efc_create(screen);
+    lv_obj_align(s_efc_anim, LV_ALIGN_CENTER, 0, 0);
+
+    const char *file_name = mmap_assets_get_name(s_assets, 0);
+    if (file_name) {
+        char path[64];
+        snprintf(path, sizeof(path), "E:%s", file_name);
+
+        lv_efc_set_src(s_efc_anim, path);
+
+        if (lv_efc_is_loaded(s_efc_anim)) {
+            lv_efc_set_frame_delay(s_efc_anim, 20);
+            lv_efc_set_loop_enabled(s_efc_anim, false);  // 只播一次
+
+            s_finish_check_timer = lv_timer_create(efc_finish_check_cb, 100, s_efc_anim);
+        } else {
+            ESP_LOGW(TAG, "EFC load failed");
+        }
+    } else {
+        ESP_LOGW(TAG, "No EFC file found");
+    }
+
+    lvgl_port_unlock();
+}
+
+/* 独立任务：避免 EFC 解码占用 main 任务栈 */
+static void efc_player_task(void *arg)
+{
+    lv_display_t *disp = (lv_display_t *)arg;
+    start_efc_player(disp);
+    vTaskDelete(NULL);
+}
 
 static void example_bsp_enable_dsi_phy_power(void)
 {
@@ -352,6 +468,15 @@ static esp_err_t app_lvgl_init(void)
     if (lvgl_disp == NULL) {
         return ESP_FAIL;
     }
+    
+    if (lvgl_disp) {
+    lvgl_port_lock(0);
+    lv_disp_set_rotation(lvgl_disp, LV_DISP_ROTATION_90);
+    lv_obj_t *scr = lv_disp_get_scr_act(lvgl_disp);
+    lv_obj_set_style_bg_color(scr, lv_color_black(), LV_PART_MAIN);
+    lv_obj_set_style_bg_opa(scr, LV_OPA_COVER, LV_PART_MAIN);
+    lvgl_port_unlock();
+    };
 
     /* Add touch input (for selected screen) */
     const lvgl_port_touch_cfg_t touch_cfg = {
@@ -380,13 +505,9 @@ void app_main(void)
     /* 启动 BOOT 按键控制任务 */
     xTaskCreate(boot_button_task, "boot_btn_task", 3072, NULL, 5, NULL);
 
-    /* Show LVGL objects */
-    if (lvgl_port_lock(0)) {
-        lv_disp_set_rotation(lvgl_disp, LV_DISP_ROTATION_90);
+    // 挂载 EFC 资产，并在独立任务中启动开机动画
+    ESP_ERROR_CHECK(mount_efc_assets());
+    xTaskCreatePinnedToCore(efc_player_task, "efc_player", 16384, lvgl_disp, 5, NULL, 0);
 
-        // lv_demo_music();
-        lv_demo_widgets();
-
-        lvgl_port_unlock();
-    }
+    ESP_LOGI(TAG, "系统运行中，等待 EFC 播放完成后进入 widgets demo...");
 }

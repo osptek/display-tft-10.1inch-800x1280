@@ -2310,12 +2310,12 @@ CONFIG_SPIRAM=y
 #
 # default:
 CONFIG_SPIRAM_MODE_HEX=y
-# CONFIG_SPIRAM_SPEED_250M is not set
-CONFIG_SPIRAM_SPEED_200M=y
+CONFIG_SPIRAM_SPEED_250M=y
+# CONFIG_SPIRAM_SPEED_200M is not set
 # CONFIG_SPIRAM_SPEED_80M is not set
 # CONFIG_SPIRAM_SPEED_20M is not set
 # default:
-CONFIG_SPIRAM_SPEED=200
+CONFIG_SPIRAM_SPEED=250
 # default:
 CONFIG_SPIRAM_FETCH_INSTRUCTIONS=y
 # default:
@@ -4250,6 +4250,35 @@ CONFIG_WL_SECTOR_SIZE=4096
 # end of Wear Levelling
 
 #
+# CMake Utilities
+#
+# default:
+# CONFIG_CU_RELINKER_ENABLE is not set
+# default:
+# CONFIG_CU_DIAGNOSTICS_COLOR_NEVER is not set
+# default:
+CONFIG_CU_DIAGNOSTICS_COLOR_ALWAYS=y
+# default:
+# CONFIG_CU_DIAGNOSTICS_COLOR_AUTO is not set
+# default:
+# CONFIG_CU_GCC_LTO_ENABLE is not set
+# default:
+# CONFIG_CU_GCC_STRING_1BYTE_ALIGN is not set
+# end of CMake Utilities
+
+#
+# ESP-EFC codec
+#
+# default:
+CONFIG_ESP_EFC_DECODE_4X4_ONLY=y
+# default:
+CONFIG_ESP_EFC_USE_SIMD=y
+CONFIG_ESP_EFC_LVGL_WIDGET=y
+# default:
+# CONFIG_ESP_EFC_PERF_LOG is not set
+# end of ESP-EFC codec
+
+#
 # ESP LCD TOUCH
 #
 # default:
@@ -4263,6 +4292,13 @@ CONFIG_ESP_LCD_TOUCH_MAX_BUTTONS=1
 #
 CONFIG_LVGL_PORT_ENABLE_PPA=y
 # end of ESP LVGL PORT
+
+#
+# mmap file support format
+#
+# default:
+CONFIG_MMAP_FILE_NAME_LENGTH=16
+# end of mmap file support format
 
 #
 # LVGL configuration
