@@ -47,7 +47,7 @@
 | 规格文档 | [`YDP101BT006-V1.pdf`](./datasheets/YDP101BT006-V1.pdf) |
 | CAD 图纸 | [`YDP101BT006-V1.dwg`](./cad/YDP101BT006-V1.dwg) |
 | 转接板资料 | [`adapter-board-schematic.jpg`](./adapter/adapter-board-schematic.jpg) |
-| 转接板资料 | [`PCB-10.1-P4-adapter-V1.1.pdf`](./adapter/PCB-10.1-P4-adapter-V1.1.pdf) |
+| 转接板资料 | [`10.1寸屏幕P4转接板V1.2.pdf`](./adapter/10.1%E5%AF%B8%E5%B1%8F%E5%B9%95P4%E8%BD%AC%E6%8E%A5%E6%9D%BFV1.2.pdf) |
 
 ## 仓库结构
 

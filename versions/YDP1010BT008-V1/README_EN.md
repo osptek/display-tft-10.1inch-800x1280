@@ -47,6 +47,7 @@
 | Datasheet | [`YDP1010BT008-V1.pdf`](./datasheets/YDP1010BT008-V1.pdf) |
 | CAD file | [`YDP101BT008-V1.dwg`](./cad/YDP101BT008-V1.dwg) |
 | Adapter materials | [`未标题-1.png`](./adapter/%E6%9C%AA%E6%A0%87%E9%A2%98-1.png) |
+| Adapter materials | [`10.1寸屏幕P4转接板V1.2.pdf`](./adapter/10.1%E5%AF%B8%E5%B1%8F%E5%B9%95P4%E8%BD%AC%E6%8E%A5%E6%9D%BFV1.2.pdf) |
 
 ## Repository layout
 

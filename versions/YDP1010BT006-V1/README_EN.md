@@ -47,7 +47,7 @@
 | Datasheet | [`YDP101BT006-V1.pdf`](./datasheets/YDP101BT006-V1.pdf) |
 | CAD file | [`YDP101BT006-V1.dwg`](./cad/YDP101BT006-V1.dwg) |
 | Adapter materials | [`adapter-board-schematic.jpg`](./adapter/adapter-board-schematic.jpg) |
-| Adapter materials | [`PCB-10.1-P4-adapter-V1.1.pdf`](./adapter/PCB-10.1-P4-adapter-V1.1.pdf) |
+| Adapter materials | [`10.1寸屏幕P4转接板V1.2.pdf`](./adapter/10.1%E5%AF%B8%E5%B1%8F%E5%B9%95P4%E8%BD%AC%E6%8E%A5%E6%9D%BFV1.2.pdf) |
 
 ## Repository layout
 
